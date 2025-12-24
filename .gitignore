@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Runtime data
+exchange/messages.json
+exchange/messages.jsonl
+exchange/state.json
+exchange/plan.txt
+
+# Playground (generated project files)
+playground/*
+!playground/.gitkeep
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Logs
+*.log

@@ -1,0 +1,12 @@
+{
+  "name": "claude-collaborative-agents",
+  "version": "2.0.0",
+  "description": "Multi-agent system with Web UI for real-time monitoring",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["claude", "agents", "collaborative", "multi-agent"],
+  "license": "MIT"
+}

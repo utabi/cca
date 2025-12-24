@@ -1,0 +1,320 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0d1117;
+  color: #c9d1d9;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #30363d;
+}
+
+h1 {
+  font-size: 24px;
+  color: #58a6ff;
+}
+
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status.connected { background: #238636; color: white; }
+.status.disconnected { background: #da3633; color: white; }
+
+/* タスク入力 */
+.task-input {
+  margin-bottom: 20px;
+}
+
+#task-form {
+  display: flex;
+  gap: 12px;
+}
+
+#task-text {
+  flex: 1;
+  padding: 12px 16px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  color: #c9d1d9;
+  font-size: 14px;
+}
+
+#task-text:focus {
+  outline: none;
+  border-color: #58a6ff;
+}
+
+#task-form button {
+  padding: 12px 24px;
+  background: #238636;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#task-form button:hover { background: #2ea043; }
+#task-form button:disabled { background: #30363d; cursor: not-allowed; }
+
+/* セクション共通 */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+}
+
+.section-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.section-status {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #30363d;
+  color: #8b949e;
+}
+
+.section-status.working {
+  background: #f0883e33;
+  color: #f0883e;
+  animation: pulse 1.5s infinite;
+}
+
+.section-status.completed {
+  background: #23863633;
+  color: #3fb950;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.section-logs {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 0 0 8px 8px;
+  padding: 12px;
+  font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.clear-btn {
+  padding: 2px 8px;
+  background: transparent;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  color: #8b949e;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  border-color: #8b949e;
+  color: #c9d1d9;
+}
+
+/* システムセクション */
+.system-section {
+  margin-bottom: 20px;
+}
+
+.system-section .section-header {
+  background: #161b22;
+}
+
+.system-section .section-title {
+  color: #8b949e;
+}
+
+/* エージェントグリッド */
+.agents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* エージェントセクション */
+.agent-section {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.agent-section .section-header {
+  border-radius: 8px 8px 0 0;
+}
+
+.agent-section .section-logs {
+  min-height: 120px;
+  max-height: 250px;
+}
+
+/* エージェント別の色 */
+.agent-section.Planner .section-header { border-color: #388bfd; }
+.agent-section.Planner .section-title { color: #58a6ff; }
+.agent-section.Planner .section-logs { border-color: #388bfd44; }
+
+.agent-section.Worker-1 .section-header { border-color: #f0883e; }
+.agent-section.Worker-1 .section-title { color: #f0883e; }
+.agent-section.Worker-1 .section-logs { border-color: #f0883e44; }
+
+.agent-section.Worker-2 .section-header { border-color: #a371f7; }
+.agent-section.Worker-2 .section-title { color: #a371f7; }
+.agent-section.Worker-2 .section-logs { border-color: #a371f744; }
+
+.agent-section.Worker-3 .section-header { border-color: #3fb950; }
+.agent-section.Worker-3 .section-title { color: #3fb950; }
+.agent-section.Worker-3 .section-logs { border-color: #3fb95044; }
+
+.agent-section.Worker-4 .section-header { border-color: #f778ba; }
+.agent-section.Worker-4 .section-title { color: #f778ba; }
+.agent-section.Worker-4 .section-logs { border-color: #f778ba44; }
+
+.agent-section.Reviewer .section-header { border-color: #f85149; }
+.agent-section.Reviewer .section-title { color: #f85149; }
+.agent-section.Reviewer .section-logs { border-color: #f8514944; }
+
+.agent-section.Worker-0 .section-header { border-color: #f0883e; }
+.agent-section.Worker-0 .section-title { color: #f0883e; }
+.agent-section.Worker-0 .section-logs { border-color: #f0883e44; }
+
+.agent-section.Worker-README .section-header { border-color: #79c0ff; }
+.agent-section.Worker-README .section-title { color: #79c0ff; }
+.agent-section.Worker-README .section-logs { border-color: #79c0ff44; }
+
+/* ログエントリ */
+.log-line {
+  padding: 2px 0;
+  border-bottom: 1px solid #21262d;
+  word-break: break-word;
+}
+
+.log-line:last-child {
+  border-bottom: none;
+}
+
+.log-line.start { color: #79c0ff; }
+.log-line.end { color: #56d364; font-weight: 600; }
+.log-line.error { color: #f85149; }
+.log-line.system { color: #8b949e; }
+
+/* メッセージセクション */
+.messages-section {
+  margin-top: 20px;
+}
+
+.messages-section .section-header {
+  background: #1c1c1c;
+  border-color: #6e7681;
+}
+
+.messages-section .section-title {
+  color: #d2a8ff;
+}
+
+.messages-container {
+  background: #0d1117;
+  border: 1px solid #6e768144;
+  border-radius: 0 0 8px 8px;
+  padding: 12px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.message-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 12px;
+  border-bottom: 1px solid #21262d;
+}
+
+.message-item:last-child {
+  border-bottom: none;
+}
+
+.message-from {
+  color: #58a6ff;
+  font-weight: 600;
+}
+
+.message-arrow {
+  color: #6e7681;
+}
+
+.message-to {
+  color: #f0883e;
+  font-weight: 600;
+}
+
+.message-type {
+  color: #8b949e;
+  font-size: 11px;
+  padding: 1px 6px;
+  background: #30363d;
+  border-radius: 4px;
+}
+
+/* スクロールバー */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #161b22;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
+
+/* 空状態 */
+.empty-state {
+  color: #6e7681;
+  font-style: italic;
+  padding: 20px;
+  text-align: center;
+}

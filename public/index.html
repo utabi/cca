@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCA - Claude Collaborative Agents</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CCA <span style="font-size: 14px; font-weight: normal; color: #8b949e;">(Claude Collaborative Agents)</span></h1>
+      <div id="connection-status" class="status disconnected">Disconnected</div>
+    </header>
+
+    <main>
+      <!-- タスク入力 -->
+      <section class="task-input">
+        <form id="task-form">
+          <input type="text" id="task-text" placeholder="タスクを入力... (例: FizzBuzzをPython, JavaScript, Rubyで作成)" autocomplete="off">
+          <button type="submit">実行</button>
+        </form>
+      </section>
+
+      <!-- システムログ -->
+      <section class="system-section">
+        <div class="section-header">
+          <span class="section-title">System</span>
+          <span class="section-status" id="system-status">idle</span>
+        </div>
+        <div class="section-logs" id="system-logs"></div>
+      </section>
+
+      <!-- エージェントパネル -->
+      <div class="agents-grid" id="agents-grid">
+        <!-- エージェントセクションは動的に追加される -->
+      </div>
+
+      <!-- メッセージバス -->
+      <section class="messages-section">
+        <div class="section-header">
+          <span class="section-title">Agent Messages</span>
+          <button id="clear-messages" class="clear-btn">Clear</button>
+        </div>
+        <div class="messages-container" id="messages-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
